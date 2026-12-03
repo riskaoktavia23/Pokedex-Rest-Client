@@ -100,6 +100,96 @@ h2 {
     margin-top: 5px;
 }
 
+/* Tombol kembali ke daftar Pokémon */
+#backButton {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+#backButton:hover {
+    background-color: #c92f3b;
+}
+
+/* Tampilan detail Pokémon */
+.pokemon-detail-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.pokemon-detail-card img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.pokemon-detail-card h2 {
+    text-transform: capitalize;
+    margin: 10px 0;
+}
+
+.pokemon-detail-card p {
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.pokemon-types,
+.pokemon-abilities {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.pokemon-type,
+.pokemon-ability {
+    background-color: #f1f1f1;
+    padding: 7px 14px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    font-size: 14px;
+}
+
+/* Tampilan ketika Pokémon tidak ditemukan */
+.empty-result {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+}
+
+.empty-result p {
+    margin-bottom: 15px;
+    color: #777;
+}
+
+.empty-result button {
+    background-color: #e63946;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 5px;
+    transition: 0.2s;
+}
+
+.empty-result button:hover {
+    background-color: #c92f3b;
+}
+
 @media (max-width: 500px) {
     .search-section {
         flex-direction: column;
