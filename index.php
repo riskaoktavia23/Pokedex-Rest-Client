@@ -16,19 +16,31 @@
 
     <main class="container">
 
-        <section class="search-section">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Cari nama Pokémon..."
-            >
-            <button id="searchButton">Cari</button>
+        <!-- Bagian daftar Pokémon -->
+        <section id="listSection">
+            <section class="search-section">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari nama Pokémon..."
+                >
+                <button id="searchButton">Cari</button>
+            </section>
+
+            <section>
+                <h2>Daftar Pokémon</h2>
+                <div id="pokemonList" class="pokemon-list">
+                    <p>Memuat data Pokémon...</p>
+                </div>
+            </section>
         </section>
 
-        <section>
-            <h2>Daftar Pokémon</h2>
-            <div id="pokemonList" class="pokemon-list">
-                <p>Memuat data Pokémon...</p>
+        <!-- Bagian detail Pokémon -->
+        <section id="pokemonDetail" hidden>
+            <button id="backButton">← Kembali ke Daftar</button>
+
+            <div id="detailContent">
+                <!-- Informasi detail akan ditampilkan melalui JavaScript -->
             </div>
         </section>
 

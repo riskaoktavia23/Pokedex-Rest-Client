@@ -3,6 +3,11 @@ const pokemonList = document.getElementById("pokemonList");
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
 
+const listSection = document.getElementById("listSection");
+const pokemonDetail = document.getElementById("pokemonDetail");
+const detailContent = document.getElementById("detailContent");
+const backButton = document.getElementById("backButton");
+
 let allPokemon = [];
 
 // Mengambil data Pokémon dari PokéAPI
@@ -23,6 +28,11 @@ async function loadPokemon() {
         const details = await Promise.all(
             data.results.map(async (pokemon) => {
                 const result = await fetch(pokemon.url);
+
+                if (!result.ok) {
+                    throw new Error("Gagal mengambil detail Pokémon");
+                }
+
                 return await result.json();
             })
         );
@@ -43,7 +53,21 @@ function displayPokemon(pokemon) {
     pokemonList.innerHTML = "";
 
     if (pokemon.length === 0) {
-        pokemonList.innerHTML = "<p>Pokémon tidak ditemukan.</p>";
+        pokemonList.innerHTML = `
+            <div class="empty-result">
+                <p>Pokémon tidak ditemukan.</p>
+                <button id="resetSearchButton">
+                    Kembali ke Daftar Pokémon
+                </button>
+            </div>
+        `;
+
+        document.getElementById("resetSearchButton")
+            .addEventListener("click", () => {
+                searchInput.value = "";
+                displayPokemon(allPokemon);
+            });
+
         return;
     }
 
@@ -65,9 +89,65 @@ function displayPokemon(pokemon) {
         card.appendChild(name);
         card.appendChild(number);
 
+        // Membuka detail ketika kartu diklik
+        card.addEventListener("click", () => {
+            showPokemonDetail(item);
+        });
+
         pokemonList.appendChild(card);
     });
 }
+
+// Menampilkan detail Pokémon
+function showPokemonDetail(pokemon) {
+    listSection.hidden = true;
+    pokemonDetail.hidden = false;
+
+    const types = pokemon.types
+        .map((item) => item.type.name)
+        .join(", ");
+
+    const abilities = pokemon.abilities
+        .map((item) => item.ability.name)
+        .join(", ");
+
+    detailContent.innerHTML = `
+        <div class="pokemon-detail-card">
+            <img
+                src="${pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default}"
+                alt="${pokemon.name}"
+            >
+
+            <h2>${pokemon.name}</h2>
+
+            <p><strong>Nomor:</strong> #${String(pokemon.id).padStart(3, "0")}</p>
+
+            <p><strong>Tipe Pokémon:</strong></p>
+            <div class="pokemon-types">
+                ${types.split(", ").map(type =>
+                    `<span class="pokemon-type">${type}</span>`
+                ).join("")}
+            </div>
+
+            <p><strong>Tinggi:</strong> ${pokemon.height / 10} meter</p>
+
+            <p><strong>Berat:</strong> ${pokemon.weight / 10} kg</p>
+
+            <p><strong>Abilities:</strong></p>
+            <div class="pokemon-abilities">
+                ${abilities.split(", ").map(ability =>
+                    `<span class="pokemon-ability">${ability}</span>`
+                ).join("")}
+            </div>
+        </div>
+    `;
+}
+
+// Kembali ke daftar Pokémon
+backButton.addEventListener("click", () => {
+    pokemonDetail.hidden = true;
+    listSection.hidden = false;
+});
 
 // Fitur pencarian Pokémon
 function searchPokemon() {
