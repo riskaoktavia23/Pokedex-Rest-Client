@@ -1,0 +1,38 @@
+
+name: Pokedex Automated Testing
+
+on:
+  push:
+    branches:
+      - main
+      - feature/github-actions
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+
+      - name: Test Application
+        run: node tests/test.js
+
+      - name: Test API
+        run: node tests/test-api.js
+
+      - name: Test Search
+        run: node tests/test-search.js
